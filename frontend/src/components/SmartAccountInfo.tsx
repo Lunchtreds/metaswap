@@ -349,7 +349,9 @@ export function SmartAccountInfo() {
             <div className="flex items-center justify-between">
               <span className="text-gray-800 text-[16px]">Address:</span>
               <div className="flex items-center gap-2">
-                <span className="text-gray-800 text-[16px] font-mono">{smartAccountAddress}</span>
+                <span className="text-gray-800 text-[16px] font-mono">
+                  {smartAccountAddress.slice(0, 6)}...{smartAccountAddress.slice(-4)}
+                </span>
                 {isDeployed ? (
                   <span className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Deployed</span>
                 ) : (
@@ -360,27 +362,6 @@ export function SmartAccountInfo() {
           </div>
           
 
-          {!isDeployed && (
-            <div className="space-y-3 mb-4">
-              <p className="text-gray-800 text-[16px]">
-                <strong>Step 2:</strong> Deploy Smart Account to {getChainName(currentChainId)}
-              </p>
-              <button
-                onClick={handleDeploy}
-                disabled={isDeploying}
-                className={`w-full h-10 px-4 text-[16px] font-semibold flex items-center justify-center rounded-xl transition-colors ${
-                  isDeploying
-                    ? 'bg-button-inactive text-gray-800 cursor-not-allowed'
-                    : 'bg-button-primary text-white hover:opacity-90'
-                }`}
-              >
-                {isDeploying ? "Deploying..." : "Deploy Smart Account"}
-              </button>
-              <p className="text-xs text-gray-800 opacity-60">
-                💡 Deployed via standard transaction. EOA wallet pays gas.
-              </p>
-            </div>
-          )}
 
           {isDeployed && deployTxHash && (
             <div className="mb-4">
@@ -403,7 +384,7 @@ export function SmartAccountInfo() {
                {/* Token Selector */}
                <div className="relative token-dropdown">
                  <div className="flex justify-between items-center mb-2">
-                   <label className="text-sm text-gray-400">Token</label>
+                   <label className="text-sm text-gray-400">Balance</label>
                    <span className="text-xs text-gray-500 font-bold">
                      {parseFloat(eoaBalance).toFixed(2)}
                    </span>
